@@ -26,13 +26,15 @@
 
 FROM eclipse-temurin:17-jdk-jammy AS builder
 
-# Add the entire project to the build container, unzip it,
-# and remove flink-optimizer to reduce the container size.
+# Add the entire project to the build container, build the dist from source (this stage
+# already provides JDK 17, so no JDK is needed on the host), unzip it, and remove the
+# flink/spark optimizers to reduce the container size.
 
 ADD . /workspace/amoro
 WORKDIR /workspace/amoro
 
-RUN AMORO_VERSION=`cat pom.xml | grep 'amoro-parent' -C 3 | grep -Eo '<version>.*</version>' | awk -F'[><]' '{print $3}'` \
+RUN ./mvnw clean package -am -e -pl dist -DskipTests -Pspark-3.5 \
+    && AMORO_VERSION=`cat pom.xml | grep 'amoro-parent' -C 3 | grep -Eo '<version>.*</version>' | awk -F'[><]' '{print $3}'` \
     && cp dist/target/*.tar.gz /usr/local \
     && tar -xzvf /usr/local/apache-amoro-${AMORO_VERSION}-bin.tar.gz -C /usr/local \
     && rm /usr/local/amoro-${AMORO_VERSION}/plugin/optimizer/flink -rf \

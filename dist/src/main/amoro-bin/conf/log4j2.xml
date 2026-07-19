@@ -101,6 +101,9 @@
             </Policies>
             <DefaultRolloverStrategy max="7"/>
         </RollingFile>
+
+        <!--Sentry error reporting, no-op unless SENTRY_DSN env is set-->
+        <Sentry name="Sentry" minimumEventLevel="ERROR" minimumBreadcrumbLevel="INFO"/>
     </Appenders>
 
     <Loggers>
@@ -132,6 +135,7 @@
             <AppenderRef ref="errorFileAppender" level="error"/>
             <!-- SET CONSOLE_LOG_LEVEL=info to print console logger in docker -->
             <AppenderRef ref="consoleAppender" level="${CONSOLE_LEVEL}" />
+            <AppenderRef ref="Sentry"/>
         </Root>
 
     </Loggers>

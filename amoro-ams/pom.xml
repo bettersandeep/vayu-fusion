@@ -278,6 +278,13 @@
         </dependency>
 
         <dependency>
+            <!-- Sentry appender for log4j2, enabled via SENTRY_DSN env -->
+            <groupId>io.sentry</groupId>
+            <artifactId>sentry-log4j2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.apache.kyuubi</groupId>
             <artifactId>kyuubi-hive-jdbc-shaded</artifactId>
         </dependency>

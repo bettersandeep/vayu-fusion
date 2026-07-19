@@ -319,9 +319,16 @@ public class DefaultTableService extends PersistentBase implements TableService 
                             tableExplorerExecutors)
                         .exceptionally(
                             ex -> {
+                              // Skip the database instead of failing the whole catalog sweep:
+                              // shared catalogs (e.g. account-wide Glue) contain databases that
+                              // are unreadable or unrepresentable (hyphenated names fail Iceberg
+                              // namespace validation), and one bad database must not stop table
+                              // discovery - and thereby self-optimizing - for every other one.
                               LOG.error(
-                                  "TableExplorer list tables in database {} error", database, ex);
-                              throw new RuntimeException(ex);
+                                  "TableExplorer list tables in database {} error, skipping it in this sync cycle",
+                                  database,
+                                  ex);
+                              return Sets.newHashSet();
                             }));
               } catch (RejectedExecutionException e) {
                 LOG.error(

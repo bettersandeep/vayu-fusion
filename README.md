@@ -1,3 +1,10 @@
+> ### 🌀 Vayu fork
+> A customized fork of **[datazip-inc/olake-fusion](https://github.com/datazip-inc/olake-fusion)**, based on upstream **v0.1.3**.
+> Adds a resilient table explorer, a source-built image, and a Sentry log4j2 appender.
+> See **[VAYU.md](./VAYU.md)** for fork details and **[CHANGELOG.md](./CHANGELOG.md)** for the release history.
+> The upstream README follows below, unchanged.
+
+---
 <!--
  - Licensed to the Apache Software Foundation (ASF) under one
  - or more contributor license agreements.  See the NOTICE file

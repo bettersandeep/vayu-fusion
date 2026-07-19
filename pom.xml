@@ -168,6 +168,7 @@
         <fasterxml.jackson.version>2.14.2</fasterxml.jackson.version>
         <apache-directory-server.version>2.0.0-M15</apache-directory-server.version>
         <apache-directory-api-all.version>1.0.0-M20</apache-directory-api-all.version>
+        <sentry.version>7.22.6</sentry.version>
         <rocksdb-dependency-scope>compile</rocksdb-dependency-scope>
         <lucene-dependency-scope>compile</lucene-dependency-scope>
         <aliyun-sdk-dependency-scope>provided</aliyun-sdk-dependency-scope>
@@ -690,6 +691,12 @@
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-1.2-api</artifactId>
                 <version>${log4j.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.sentry</groupId>
+                <artifactId>sentry-log4j2</artifactId>
+                <version>${sentry.version}</version>
             </dependency>
 
             <dependency>

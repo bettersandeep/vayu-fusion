@@ -54,27 +54,35 @@
                 </Route>
             </Routes>
         </Routing>
+
+        <!-- Sentry error reporting, no-op unless SENTRY_DSN env is set -->
+        <Sentry name="Sentry" minimumEventLevel="ERROR" minimumBreadcrumbLevel="INFO"/>
     </Appenders>
 
     <Loggers>
         <Root level="info">
             <AppenderRef ref="Console"/>
+            <AppenderRef ref="Sentry"/>
         </Root>
 
         <!-- Catch-all for all Amoro code: routes to per-task/process log files -->
+        <!-- Sentry ref repeated here because additivity="false" bypasses Root -->
         <Logger name="org.apache.amoro" level="info" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="RoutingAppender"/>
+            <AppenderRef ref="Sentry"/>
         </Logger>
 
         <Logger name="org.apache.amoro.optimizing" level="debug" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="RoutingAppender"/>
+            <AppenderRef ref="Sentry"/>
         </Logger>
 
         <Logger name="org.apache.amoro.optimizer" level="info" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="RoutingAppender"/>
+            <AppenderRef ref="Sentry"/>
         </Logger>
 
         <Logger name="org.apache.hadoop" level="warn" additivity="false">
